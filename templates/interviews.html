@@ -1,0 +1,199 @@
+
+{% extends "base.html" %}
+
+{% block title %}Interview{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/interviews.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <p class="page-label">Interview</p>
+        <h1>Interview Applications</h1>
+    </div>
+
+    <a href="{{ url_for('add_interview') }}" class="add-button">
+        <i data-lucide="plus"></i>
+        Add Interview
+    </a>
+</header>
+
+<section class="interview-summary">
+    <div>
+        <p>Interview Applications</p>
+        <h2>{{ applications|length }}</h2>
+    </div>
+
+    <div>
+        <p>Scheduled Interviews</p>
+        <h2>{{ scheduled_count }}</h2>
+    </div>
+
+    <div>
+        <p>Not Yet Scheduled</p>
+        <h2>{{ not_scheduled_count }}</h2>
+    </div>
+</section>
+
+<section class="interviews-section">
+    <div class="section-header">
+        <div>
+            <h2>Your Interview Applications</h2>
+            <p>Manage applications that have reached the interview stage.</p>
+        </div>
+    </div>
+
+    <div class="interview-list">
+
+        {% if applications %}
+
+            {% for application in applications %}
+
+                <article class="interview-card application-interview-card">
+
+                    <div class="interview-details application-interview-details">
+                        <div class="interview-company">
+                            <h3>{{ application.company }}</h3>
+                            <span>{{ application.position }}</span>
+                            <span>{{ application.location or "Location not specified" }}</span>
+                        </div>
+
+                        <div class="application-interview-meta">
+                            <span>
+                                <i data-lucide="calendar"></i>
+                                Applied {{ application.date_applied }}
+                            </span>
+                            <span class="status interview">Interview</span>
+                        </div>
+                    </div>
+
+                    <div class="scheduled-interviews">
+
+                        <h4>Scheduled Interviews</h4>
+
+                        {% if application.scheduled_interviews %}
+
+                            {% for interview in application.scheduled_interviews %}
+
+                                <div class="scheduled-interview-item">
+
+                                    <div class="scheduled-interview-info">
+                                        <strong>
+                                            {{ interview.interview_date }}
+                                        </strong>
+
+                                        <span>
+                                            {{ interview.interview_time or "Time not set" }}
+                                        </span>
+
+                                        <span>
+                                            {{ interview.interview_type or "Type not specified" }}
+                                        </span>
+                                    </div>
+
+                                    <div class="interview-actions">
+                                        <a href="{{ url_for('edit_interview', interview_id=interview.id) }}" class="edit-button">
+                                            <i data-lucide="pencil"></i>
+                                            Edit Interview
+                                        </a>
+
+                                        <form action="{{ url_for('delete_interview', interview_id=interview.id) }}" method="POST">
+                                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <button type="button" class="delete-button" onclick="openDeleteModal(this)">
+                                                <i data-lucide="trash-2"></i>
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <p class="no-scheduled-interview">
+                                No interview has been scheduled for this application yet.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="interviews-empty">
+                <i data-lucide="calendar-x"></i>
+                <h3>No interview applications yet</h3>
+                <p>Applications with Interview status will appear here.</p>
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block after %}
+
+<div class="delete-modal" id="deleteModal">
+
+    <div class="delete-modal-overlay" onclick="closeDeleteModal()"></div>
+
+    <div class="delete-modal-box">
+        <div class="delete-modal-icon">
+            <i data-lucide="trash-2"></i>
+        </div>
+
+        <h3>Delete interview?</h3>
+
+        <p>
+            This interview will be permanently removed.
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-modal-actions">
+            <button type="button" class="modal-cancel" onclick="closeDeleteModal()">
+                Cancel
+            </button>
+
+            <button type="button" class="modal-delete" onclick="deleteInterview()">
+                Delete
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+let deleteForm = null;
+
+function openDeleteModal(button) {
+    deleteForm = button.closest("form");
+    document.getElementById("deleteModal").classList.add("active");
+}
+
+function closeDeleteModal() {
+    deleteForm = null;
+    document.getElementById("deleteModal").classList.remove("active");
+}
+
+function deleteInterview() {
+    if (deleteForm) {
+        deleteForm.submit();
+    }
+}
+
+lucide.createIcons();
+</script>
+
+{% endblock %}

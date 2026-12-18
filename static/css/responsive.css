@@ -1,0 +1,118 @@
+
+
+@media (max-width: 900px) {
+    .app {
+        display: flex;
+        align-items: stretch;
+    }
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    .main-content {
+        flex: 1;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        padding: 30px;
+    }
+}
+
+
+
+@media (max-width: 650px) {
+    .app {
+        display: block;
+    }
+    .sidebar {
+        position: relative;
+        top: auto;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: auto;
+        padding: 14px 16px;
+        z-index: 10;
+    }
+    .sidebar .logo {
+        margin-bottom: 14px;
+    }
+    .sidebar-nav {
+        display: flex;
+        flex-direction: row;
+        gap: 6px;
+        overflow-x: auto;
+    }
+    .nav-link {
+        flex: 0 0 auto;
+    }
+    .sidebar-bottom {
+        margin-top: 8px;
+    }
+    .main-content {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        padding: 24px 16px;
+        box-sizing: border-box;
+        overflow: visible;
+    }
+    
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    
+
+    .application-summary {
+        grid-template-columns: 1fr;
+    }
+    
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .form-actions button,
+    .form-actions a {
+        width: 100%;
+    }
+    
+
+    .settings-section {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+
+
+@media (max-width: 500px) {
+    .main-content {
+        padding: 20px 14px;
+    }
+    .topbar h1 {
+        font-size: 26px;
+    }
+    .application-form-section {
+        padding: 20px;
+    }
+    .settings-form {
+        padding: 20px;
+    }
+}

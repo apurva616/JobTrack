@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | JobTrack</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+</head>
+
+<body class="auth-page">
+<main class="login-container">
+
+        <section class="login-brand">
+            <a href="/" class="auth-logo">
+                <i data-lucide="briefcase-business"></i>
+                <span>JobTrack</span>
+            </a>
+
+            <div class="auth-orbit"><span></span><span></span><span></span></div>
+
+            <div class="login-intro">
+                <p class="eyebrow">WELCOME BACK</p>
+
+                <h1>
+                    Keep your job search
+                    <strong>moving forward.</strong>
+                </h1>
+
+                <p>
+                    Sign in to manage your applications, interviews
+                    and interviews from one place.
+                </p>
+            </div>
+
+            <div class="auth-metrics">
+                <div><strong>24/7</strong><span>Always organized</span></div>
+                <div><strong>100%</strong><span>Your data</span></div>
+            </div>
+        </section>
+
+
+        <section class="login-form-section">
+
+            <div class="login-form">
+
+                <div class="form-heading">
+                    <h2>Sign in</h2>
+                    <p>Enter your details to continue.</p>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for category, message in messages %}
+                                <div class="flash-message {{ category }}">
+                                    <i data-lucide="circle-alert"></i>
+                                    <span>{{ message }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST" action="/login">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+
+                        <div class="input-wrapper">
+                            <i data-lucide="mail"></i>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email"
+                                required
+                            >
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <div class="password-label">
+                            <label for="password">Password</label>
+
+                            <a href="#">Forgot password?</a>
+                        </div>
+
+                        <div class="input-wrapper">
+                            <i data-lucide="lock-keyhole"></i>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                aria-label="Show password"
+                            >
+                                <i data-lucide="eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <label class="remember">
+                        <input type="checkbox">
+                        <span>Remember me</span>
+                    </label>
+
+
+                    <button type="submit" class="login-button">
+                        Sign in
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+
+                </form>
+
+
+                <p class="signup-text">
+                    Don't have an account?
+                    <a href="/register">Create one</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+        lucide.createIcons();
+
+        const passwordInput = document.getElementById("password");
+        const toggleButton = document.querySelector(".password-toggle");
+
+        toggleButton.addEventListener("click", () => {
+            const isPassword = passwordInput.type === "password";
+
+            passwordInput.type = isPassword ? "text" : "password";
+
+            toggleButton.innerHTML = isPassword
+                ? '<i data-lucide="eye-off"></i>'
+                : '<i data-lucide="eye"></i>';
+
+            lucide.createIcons();
+        });
+    </script>
+
+
+</body>
+</html>

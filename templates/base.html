@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}JobTrack{% endblock %} | JobTrack</title>
+
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block css %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+</head>
+
+<body>
+
+    <div class="app">
+
+        
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>JobTrack</h2>
+                <span>Career Dashboard</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                    <i data-lucide="layout-dashboard"></i>
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('applications') }}" class="nav-link {% if request.endpoint == 'applications' and not request.args.get('status') %}active{% endif %}">
+                    <i data-lucide="layers"></i>
+                    All Applications
+                </a>
+
+                <a href="{{ url_for('applications', status='Applied') }}" class="nav-link {% if request.endpoint == 'applications' and request.args.get('status') == 'Applied' %}active{% endif %}">
+                    <i data-lucide="send"></i>
+                    Applied
+                </a>
+
+                
+                <a href="{{ url_for('interviews') }}" class="nav-link {% if request.endpoint in ['interviews', 'add_interview', 'edit_interview'] %}active{% endif %}">
+                    <i data-lucide="calendar-check"></i>
+                    Interview
+                </a>
+
+
+                <a href="{{ url_for('applications', status='Offer') }}" class="nav-link {% if request.endpoint == 'applications' and request.args.get('status') == 'Offer' %}active{% endif %}">
+                    <i data-lucide="gift"></i>
+                    Offers
+                </a>
+
+                <a href="{{ url_for('applications', status='Rejected') }}" class="nav-link {% if request.endpoint == 'applications' and request.args.get('status') == 'Rejected' %}active{% endif %}">
+                    <i data-lucide="x-circle"></i>
+                    Rejected
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="{{ url_for('settings') }}"
+                   class="nav-link {% if request.endpoint == 'settings' %}active{% endif %}">
+                    <i data-lucide="settings"></i>
+                    Settings
+                </a>
+            </div>
+
+        </aside>
+
+        
+        <main class="main-content">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="flash-message {{ category }}">
+                                <i data-lucide="circle-alert"></i>
+                                <span>{{ message }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+
+        </main>
+
+    </div>
+
+    {% block after %}{% endblock %}
+
+    <script>
+        lucide.createIcons();
+
+        document.querySelectorAll(".flash-message").forEach(message => {
+            setTimeout(() => {
+                message.style.transition = "opacity 0.3s ease";
+                message.style.opacity = "0";
+
+                setTimeout(() => {
+                    message.remove();
+                }, 400);
+            }, 4000);
+        });
+    </script>
+
+</body>
+</html>

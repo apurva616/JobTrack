@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}Add Interview{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/add_application.css') }}">
+{% endblock %}
+
+{% block content %}
+        <header class="topbar">
+
+            <div>
+                <p class="page-label">Interviews</p>
+                <h1>Add Interview</h1>
+            </div>
+
+        </header>
+
+
+        <section class="application-form-section">
+
+            <div class="form-heading">
+
+                <h2>Interview details</h2>
+
+                <p>
+                    Add the details of an upcoming or completed interview.
+                </p>
+
+            </div>
+
+
+            <form
+                class="application-form"
+                method="POST"
+                action="/interviews/add"
+            >
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-group">
+
+                    <label for="application">
+                        Application
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i data-lucide="briefcase-business"></i>
+
+                        <select
+                            id="application"
+                            name="application_id"
+                            required
+                        >
+
+                            <option value="">
+                                Select an application
+                            </option>
+
+                            {% for application in applications %}
+
+                            <option value="{{ application.id }}">
+                                {{ application.company }} — {{ application.position }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="interview_date">
+                            Interview date
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="calendar"></i>
+
+                            <input
+                                type="date"
+                                id="interview_date"
+                                name="interview_date"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="interview_time">
+                            Interview time
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="clock-3"></i>
+
+                            <input
+                                type="time"
+                                id="interview_time"
+                                name="interview_time"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="interview_type">
+                        Interview type
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i data-lucide="video"></i>
+
+                        <select
+                            id="interview_type"
+                            name="interview_type"
+                        >
+
+                            <option value="Online">
+                                Online
+                            </option>
+
+                            <option value="Phone">
+                                Phone
+                            </option>
+
+                            <option value="In-person">
+                                In-person
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="notes">
+                        Notes <span>(optional)</span>
+                    </label>
+
+                    <div class="input-wrapper textarea-wrapper">
+
+                        <i data-lucide="notebook-pen"></i>
+
+                        <textarea
+                            id="notes"
+                            name="notes"
+                            rows="5"
+                            placeholder="Add any notes about this interview..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <a href="/interviews" class="cancel-button">
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="save-button"
+                    >
+                        <i data-lucide="save"></i>
+                        Save Interview
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    
+{% endblock %}
+

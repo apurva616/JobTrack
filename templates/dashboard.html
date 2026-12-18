@@ -1,0 +1,284 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <p class="page-label">Dashboard</p>
+        <h1>Job Applications</h1>
+    </div>
+
+    <a href="/applications/add" class="add-button">
+        <i data-lucide="plus"></i>
+        Add Application
+    </a>
+</header>
+
+<section class="dashboard-hero">
+    <div class="hero-copy">
+        <div class="hero-eyebrow"><span class="hero-dot"></span> Job search command center</div>
+        <h2>Welcome back, {{ session["user_name"] }}.</h2>
+        <p>Keep every application, interview and opportunity moving forward.</p>
+        <div class="hero-actions">
+            <a href="/applications/add" class="hero-primary"><i data-lucide="plus"></i> Add application</a>
+            <a href="/applications" class="hero-secondary"><i data-lucide="arrow-up-right"></i> View pipeline</a>
+        </div>
+    </div>
+
+    <div class="hero-snapshot">
+        <div class="snapshot-label">Your snapshot</div>
+        <div class="snapshot-value">{{ total_applications }}</div>
+        <div class="snapshot-title">opportunities tracked</div>
+        <div class="snapshot-row">
+            <span><strong>{{ applied }}</strong> applied</span>
+            <span><strong>{{ interviews }}</strong> interviews</span>
+            <span><strong>{{ offers }}</strong> offers</span>
+            <span><strong>{{ rejected }}</strong> rejected</span>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i data-lucide="briefcase-business"></i>
+        </div>
+        <p>Total Applications</p>
+        <h3>{{ total_applications }}</h3>
+        <span>All applications</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i data-lucide="send"></i>
+        </div>
+        <p>Applied</p>
+        <h3>{{ applied }}</h3>
+        <span>Currently active</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i data-lucide="calendar-check"></i>
+        </div>
+        <p>Interviews</p>
+        <h3>{{ interviews }}</h3>
+        <span>Upcoming & completed</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i data-lucide="badge-check"></i>
+        </div>
+        <p>Offers</p>
+        <h3>{{ offers }}</h3>
+        <span>Received</span>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">
+            <i data-lucide="x-circle"></i>
+        </div>
+        <p>Rejected</p>
+        <h3>{{ rejected }}</h3>
+        <span>Applications rejected</span>
+    </div>
+
+</section>
+
+{% set total_chart = total_applications or 0 %}
+{% set applied_chart = status_counts.get('Applied', 0) %}
+{% set interview_chart = status_counts.get('Interview', 0) %}
+{% set offer_chart = status_counts.get('Offer', 0) %}
+{% set rejected_chart = status_counts.get('Rejected', 0) %}
+{% set applied_end = (applied_chart / total_chart * 100) if total_chart else 0 %}
+{% set interview_end = applied_end + (interview_chart / total_chart * 100 if total_chart else 0) %}
+{% set offer_end = interview_end + (offer_chart / total_chart * 100 if total_chart else 0) %}
+
+<section class="chart-grid">
+    <article class="chart-card">
+        <div class="chart-heading">
+            <h2>Application status</h2>
+            <p>Where your applications stand right now.</p>
+        </div>
+
+        <div class="donut-layout">
+            <div class="donut-chart" style="--applied-end: {{ applied_end }}%; --interview-end: {{ interview_end }}%; --offer-end: {{ offer_end }}%;">
+                <div class="donut-center">
+                    <strong>{{ total_chart }}</strong>
+                    <span>Total</span>
+                </div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-name"><span class="legend-dot" style="background:#3b82d0"></span>Applied</span>
+                    <span class="legend-value">{{ applied_chart }}</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-name"><span class="legend-dot" style="background:#0f9d8b"></span>Interview</span>
+                    <span class="legend-value">{{ interview_chart }}</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-name"><span class="legend-dot" style="background:#e7a23b"></span>Offer</span>
+                    <span class="legend-value">{{ offer_chart }}</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-name"><span class="legend-dot" style="background:#c73535"></span>Rejected</span>
+                    <span class="legend-value">{{ rejected_chart }}</span>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <article class="chart-card">
+        <div class="chart-heading">
+            <h2>Applications per week</h2>
+            <p>Your activity over the last 8 weeks.</p>
+        </div>
+
+        {% set max_week = (weekly_applications | map(attribute='count') | max) or 1 %}
+
+        <div class="bar-chart">
+            {% for week in weekly_applications %}
+                <div class="bar-column">
+                    <span class="bar-value">{{ week.count }}</span>
+                    <div class="bar" style="height: {{ (week.count / max_week * 100) if max_week else 4 }}%"></div>
+                    <span class="bar-label">{{ week.label }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    </article>
+</section>
+
+<section class="dashboard-lower-grid">
+
+    <section class="applications-section">
+        <div class="section-header">
+            <div>
+                <h2>Recent Applications</h2>
+                <p>Your latest job applications</p>
+            </div>
+
+            <a href="/applications" class="view-all">View all</a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Position</th>
+                        <th>Location</th>
+                        <th>Date Applied</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for application in recent_applications %}
+                    <tr>
+                        <td class="company">
+                            {{ application.company }}
+                        </td>
+
+                        <td>
+                            {{ application.position }}
+                        </td>
+
+                        <td>
+                            {{ application.location or "—" }}
+                        </td>
+
+                        <td>
+                            {{ application.date_applied[5:7] }}/{{ application.date_applied[8:10] }}/{{ application.date_applied[0:4] }}
+                        </td>
+
+                        <td>
+                            {% if application.status == "Applied" %}
+                                <span class="status applied">Applied</span>
+                            {% elif application.status == "Interview" %}
+                                <span class="status interview">Interview</span>
+                            {% elif application.status == "Offer" %}
+                                <span class="status offer">Offer</span>
+                            {% elif application.status == "Rejected" %}
+                                <span class="status rejected">Rejected</span>
+                            {% else %}
+                                <span class="status">{{ application.status }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No applications yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+<aside class="interviews-section dashboard-interviews">
+
+    <div class="section-header">
+        <div>
+            <h2>Upcoming Interviews</h2>
+            <p>Your next scheduled interviews</p>
+        </div>
+
+        <a href="/interviews" class="view-all">View all</a>
+    </div>
+
+    <div class="dashboard-interview-list">
+        {% for interview in upcoming_interviews %}
+        <article class="dashboard-interview-card">
+
+            <div class="dashboard-interview-date">
+                <span>{{ interview.interview_date[5:7] }}</span>
+                <strong>{{ interview.interview_date[8:10] }}</strong>
+            </div>
+
+            <div class="dashboard-interview-details">
+                <h3>{{ interview.company }}</h3>
+                <p>{{ interview.position }}</p>
+            </div>
+
+            <div class="dashboard-interview-info">
+                <span>
+                    <i data-lucide="clock"></i>
+                    {{ interview.interview_time or "Time not set" }}
+                </span>
+
+                <span>
+                    <i data-lucide="video"></i>
+                    {{ interview.interview_type or "Not specified" }}
+                </span>
+            </div>
+
+            <span class="interview-status upcoming">Upcoming</span>
+        </article>
+
+        {% else %}
+        <div class="no-interviews">
+            <i data-lucide="calendar-x"></i>
+            <p>No upcoming interviews.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+</aside>
+
+</section>
+
+
+
+{% endblock %}

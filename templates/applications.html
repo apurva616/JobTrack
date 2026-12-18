@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+
+{% block title %}Applications{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/applications.css') }}">
+{% endblock %}
+
+{% block content %}
+            <header class="topbar">
+
+                <div>
+                    <p class="page-label">Applications</p>
+                    <h1>Job Applications</h1>
+                </div>
+
+                <a href="/applications/add" class="add-button">
+                    <i data-lucide="plus"></i>
+                    Add Application
+                </a>
+
+            </header>
+
+
+            {% if pending_undo %}
+                <div class="undo-notice">
+                    <span>Application deleted. You can restore it for 60 seconds.</span>
+                    <form action="{{ url_for('undo_delete_application') }}" method="POST">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="undo-button">Undo</button>
+                    </form>
+                </div>
+            {% endif %}
+
+            
+            
+            <section class="application-summary">
+
+                <div>
+                    <span>Total</span>
+                    <strong>{{ total_applications }}</strong>
+                </div>
+
+                <div>
+                    <span>Applied</span>
+                    <strong>{{ applied }}</strong>
+                </div>
+
+                <div>
+                    <span>Interviews</span>
+                    <strong>{{ interview_count }}</strong>
+                </div>
+
+                <div>
+                    <span>Offers</span>
+                    <strong>{{ offers }}</strong>
+                </div>
+
+                <div>
+                    <span>Rejected</span>
+                    <strong>{{ rejected|default(0) }}</strong>
+                </div>
+
+            </section>
+
+            
+            <div class="section-header">
+
+                <div>
+                    <h2>All Applications</h2>
+                    <p>Search, filter and sort your job search at a glance.</p>
+                </div>
+
+                <a href="{{ url_for('export_applications') }}" class="export-button">
+                    <i data-lucide="download"></i>
+                    Export CSV
+                </a>
+
+            </div>
+
+            <form class="application-filters" method="GET">
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+
+                    <input
+                        type="text"
+                        name="search"
+                        placeholder="Search company, position, location or status..."
+                        value="{{ search }}"
+                    >
+                </div>
+
+                <select name="sort" aria-label="Sort applications">
+                    <option value="date_desc" {% if sort == "date_desc" %}selected{% endif %}>Newest first</option>
+                    <option value="date_asc" {% if sort == "date_asc" %}selected{% endif %}>Oldest first</option>
+                    <option value="company_asc" {% if sort == "company_asc" %}selected{% endif %}>Company A–Z</option>
+                    <option value="company_desc" {% if sort == "company_desc" %}selected{% endif %}>Company Z–A</option>
+                </select>
+
+                <select name="status">
+                    <option value="">All Statuses</option>
+                    <option value="Applied" {% if status_filter == "Applied" %}selected{% endif %}>
+                        Applied
+                    </option>
+                    <option value="Interview" {% if status_filter == "Interview" %}selected{% endif %}>
+                        Interview
+                    </option>
+                    <option value="Offer" {% if status_filter == "Offer" %}selected{% endif %}>
+                        Offer
+                    </option>
+                    <option value="Rejected" {% if status_filter == "Rejected" %}selected{% endif %}>
+                        Rejected
+                    </option>
+                </select>
+
+                <button type="submit" class="filter-button">
+                    <i data-lucide="sliders-horizontal"></i>
+                    Apply
+                </button>
+
+                <span class="result-count">{{ applications|length }} shown</span>
+
+                {% if search or status_filter or sort != "date_desc" %}
+                    <a href="{{ url_for('applications') }}" class="clear-filter">
+                        Clear
+                    </a>
+                {% endif %}
+
+            </form>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Position</th>
+                                <th>Location</th>
+                                <th>Date Applied</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for application in applications %}
+
+                            <tr>
+
+                                <td class="company">
+                                    {{ application["company"] }}
+                                </td>
+
+                                <td>
+                                    {{ application["position"] }}
+                                </td>
+
+                                <td>
+                                    {{ application["location"] or "—" }}
+                                </td>
+
+                                <td>
+                                    {{ application["date_applied"] }}
+                                </td>
+
+                                <td>
+                                    <span class="status {{ application['status']|lower }}">
+                                        {{ application["status"] }}
+                                    </span>
+                                </td>
+
+                                <td class="actions">
+                                    <a href="{{ url_for('edit_application', application_id=application['id']) }}" class="edit-button">
+                                        <i data-lucide="pencil"></i>
+                                        Edit
+                                    </a>
+
+                                    <form
+                                        action="{{ url_for('delete_application', application_id=application.id) }}"
+                                        method="POST"
+                                    >
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button
+                                            type="button"
+                                            class="delete-button"
+                                            onclick="openDeleteModal(this)"
+                                        >
+                                            <i data-lucide="trash-2"></i>
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                </td>
+
+                            </tr>
+
+                            {% else %} 
+ 
+                            <tr> 
+                                <td colspan="6"> 
+                                    <div class="applications-empty"> 
+                        
+                                        <i data-lucide="clipboard-list"></i> 
+                        
+                                        {% if search or status_filter %}
+                                            <h3>No applications found</h3>
+
+                                            <p>
+                                                Try changing your search or filters.
+                                            </p>
+                                        {% else %}
+                                            <h3>No applications yet</h3>
+
+                                            <p>
+                                                Start tracking your job search by adding your first application.
+                                            </p>
+                                        {% endif %}
+                        
+                                        {% if not search and not status_filter %}
+                                            <a href="/applications/add" class="add-button"> 
+                                                <i data-lucide="plus"></i> 
+                                                Add Application 
+                                            </a>
+                                        {% endif %}
+                        
+                                    </div> 
+                                </td> 
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+                        
+                    </table>
+
+                </div>
+
+            </section>
+
+        
+{% endblock %}
+
+{% block after %}
+
+
+<div class="delete-modal" id="deleteModal">
+
+    <div
+        class="delete-modal-overlay"
+        onclick="closeDeleteModal()"
+    ></div>
+
+    <div class="delete-modal-box">
+
+        <div class="delete-modal-icon">
+            <i data-lucide="trash-2"></i>
+        </div>
+
+        <h3>Delete application?</h3>
+
+        <p>
+            This application will be permanently removed.
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-modal-actions">
+
+            <button
+                type="button"
+                class="modal-cancel"
+                onclick="closeDeleteModal()"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="button"
+                class="modal-delete"
+                onclick="deleteApplication()"
+            >
+                Delete
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let deleteForm = null;
+
+function openDeleteModal(button) {
+
+    deleteForm = button.closest("form");
+
+    document
+        .getElementById("deleteModal")
+        .classList.add("active");
+}
+
+function closeDeleteModal() {
+
+    deleteForm = null;
+
+    document
+        .getElementById("deleteModal")
+        .classList.remove("active");
+}
+
+function deleteApplication() {
+
+    if (deleteForm) {
+        deleteForm.submit();
+    }
+
+}
+
+lucide.createIcons();
+
+</script>
+{% endblock %}

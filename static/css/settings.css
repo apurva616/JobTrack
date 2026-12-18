@@ -1,0 +1,277 @@
+
+
+.settings-section {
+    max-width: 900px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+
+
+.settings-heading {
+    padding: 22px 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.settings-heading h2 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 5px;
+}
+
+.settings-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+
+.settings-form {
+    padding: 24px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.form-group label {
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #101828;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+
+
+.save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 7px;
+    background: var(--blue);
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.save-button:hover {
+    background: var(--blue-dark);
+    transform: translateY(-1px);
+}
+
+.save-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+
+.setting-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 22px 24px;
+}
+
+.setting-option h3 {
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.setting-option p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.setting-option form {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+
+
+.toggle {
+    position: relative;
+    display: block;
+    width: 46px;
+    height: 24px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.toggle input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.toggle span {
+    position: absolute;
+    inset: 0;
+    display: block;
+    border-radius: 20px;
+    background: #d0d5dd;
+    transition: background 0.2s ease;
+}
+
+.toggle span::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    top: 3px;
+    left: 3px;
+    border-radius: 50%;
+    background: #ffffff;
+    transition: transform 0.2s ease;
+}
+
+.toggle input:checked + span {
+    background: var(--blue);
+}
+
+.toggle input:checked + span::before {
+    transform: translateX(22px);
+}
+
+
+
+.settings-section + .settings-section {
+    margin-top: 24px;
+}
+
+.settings-section form[action="/settings/password"] > .form-group {
+    margin-bottom: 20px;
+}
+
+
+
+.danger-section {
+    margin-bottom: 40px;
+}
+
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 20px 24px 24px;
+    padding: 10px 16px;
+    border: 1px solid #d0d5dd;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #344054;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-button:hover {
+    background: #f8faff;
+}
+
+.logout-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+
+
+.account-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-actions form {
+    margin: 0;
+}
+
+.delete-account-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border: 1px solid #d64545;
+    border-radius: 6px;
+    background: transparent;
+    color: #c73535;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.delete-account-button:hover {
+    background: #fff1f1;
+}
+
+.delete-account-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+.appearance-setting .settings-theme-button {
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .appearance-setting {
+        align-items: flex-start;
+    }
+}
+
+.delete-password {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.account-actions form {
+    display: flex;
+    gap: 10px;
+}

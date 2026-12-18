@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobTrack | Job Application Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a href="/" class="logo">
+        <span>JobTrack</span>
+    </a>
+
+    <nav class="main-nav">
+        <a href="/login">
+            <i data-lucide="log-in"></i>
+            Login
+        </a>
+
+        <a href="/register" class="nav-button">
+            <i data-lucide="user-plus"></i>
+            Create account
+        </a>
+</nav>
+
+</header>
+
+
+<main>
+
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <div class="hero-kicker"><span class="kicker-dot"></span><span>PERSONAL JOB SEARCH OS</span><span class="kicker-line"></span></div>
+
+            <h1>Your job search,
+                <br>
+                <strong>kept in order.</strong>
+            </h1>
+
+            <p class="hero-description">
+                Keep track of applications and interviews
+                without relying on spreadsheets or scattered notes.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="/register" class="primary-button">
+                    <i data-lucide="arrow-right"></i>
+                    Start tracking
+                </a>
+
+                <a href="#features" class="text-button">
+                    See how it works
+                    <i data-lucide="arrow-down"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-preview">
+            <div class="preview-windowbar"><span></span><span></span><span></span><em>jobtrack / overview</em></div>
+
+            <div class="preview-header">
+
+                <div>
+                    <span>OVERVIEW</span>
+                    <h3>Applications</h3>
+                </div>
+
+                <span class="preview-date">August 2026</span>
+
+            </div>
+
+
+            <div class="preview-stats">
+
+                <div>
+                    <span>
+                        <i data-lucide="layers"></i>
+                        Applications
+                    </span>
+                    <strong>24</strong>
+                </div>
+
+                <div>
+                    <span>
+                        <i data-lucide="calendar-check"></i>
+                        Interviews
+                    </span>
+                    <strong>06</strong>
+                </div>
+
+                <div>
+                    <span>
+                        <i data-lucide="badge-check"></i>
+                        Offers
+                    </span>
+                    <strong>02</strong>
+                </div>
+
+            </div>
+
+
+            <div class="preview-list">
+
+                <div class="job-row">
+
+                    <div>
+                        <strong>Zoho</strong>
+                        <span>Frontend Developer</span>
+                    </div>
+
+                    <span class="status interview-status">
+                        Interview
+                    </span>
+
+                </div>
+
+
+                <div class="job-row">
+
+                    <div>
+                        <strong>TCS</strong>
+                        <span>Software Developer</span>
+                    </div>
+
+                    <span class="status applied-status">
+                        Applied
+                    </span>
+
+                </div>
+
+
+                <div class="job-row">
+
+                    <div>
+                        <strong>Freshworks</strong>
+                        <span>Full Stack Developer</span>
+                    </div>
+
+                    <span class="status rejected-status">
+                        Rejected
+                    </span>
+
+                </div>
+
+            </div>
+            <div class="preview-float-card"><span class="float-icon">↗</span><div><strong>Weekly momentum</strong><small>+18% applications</small></div></div>
+
+        </div>
+
+    </section>
+
+
+    <section class="features" id="features">
+
+        <div class="features-heading">
+
+            <div class="section-chip"><span></span> BUILT FOR THE SEARCH</div>
+
+            <h2>
+                Less time organizing.
+                <br>
+                More time applying.
+            </h2>
+
+        </div>
+
+
+        <div class="feature-list">
+
+            <article class="feature">
+
+                <span>01</span>
+
+                <div>
+                    <h3>
+                        <i data-lucide="clipboard-list"></i>
+                        Track applications
+                    </h3>
+
+                    <p>
+                        Record where you applied and keep every
+                        application in one place.
+                    </p>
+                </div>
+
+            </article>
+
+
+            <article class="feature">
+
+                <span>02</span>
+
+                <div>
+                    <h3>
+                        <i data-lucide="calendar-clock"></i>
+                        Stay ready for interviews
+                    </h3>
+
+                    <p>
+                        Keep interview dates, company details and
+                        notes easy to find.
+                    </p>
+                </div>
+
+            </article>
+
+
+            <article class="feature">
+
+                <span>03</span>
+
+                <div>
+                    <h3>
+                        <i data-lucide="chart-no-axes-combined"></i>
+                        Know your progress
+                    </h3>
+
+                    <p>
+                        See how many applications are active,
+                        completed or still waiting for a response.
+                    </p>
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <span>JobTrack</span>
+    <span>© 2026</span>
+
+</footer>
+
+
+<script>
+    lucide.createIcons();
+</script>
+
+
+</body>
+</html>

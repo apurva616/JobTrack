@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Application{% endblock %}
+
+{% block css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/add_application.css') }}">
+{% endblock %}
+
+{% block content %}
+            <header class="topbar">
+
+                <div>
+                    <p class="page-label">Applications</p>
+                    <h1>Edit Application</h1>
+                </div>
+
+            </header>
+
+
+            
+            <section class="application-form-section">
+
+                <div class="form-heading">
+                    <h2>Application details</h2>
+                    <p>
+                        Update the details of this job application.
+                    </p>
+                </div>
+
+
+                <form
+                    class="application-form"
+                    method="POST"
+                    action="{{ url_for('edit_application', application_id=application['id']) }}"
+                >
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="company">
+                                Company name
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i data-lucide="building-2"></i>
+
+                                <input
+                                    type="text"
+                                    id="company"
+                                    name="company"
+                                    value="{{ application['company'] }}"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="position">
+                                Job title
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i data-lucide="briefcase-business"></i>
+
+                                <input
+                                    type="text"
+                                    id="position"
+                                    name="position"
+                                    value="{{ application['position'] }}"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="location">
+                                Location
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i data-lucide="map-pin"></i>
+
+                                <input
+                                    type="text"
+                                    id="location"
+                                    name="location"
+                                    value="{{ application['location'] or '' }}"
+                                >
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="date_applied">
+                                Date applied
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i data-lucide="calendar"></i>
+
+                                <input
+                                    type="date"
+                                    id="date_applied"
+                                    name="date_applied"
+                                    value="{{ application['date_applied'] }}"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+
+                        <label for="status">
+                            Application status
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="circle-dot"></i>
+
+                            <select id="status" name="status">
+
+                                <option value="Applied"
+                                    {% if application['status'] == 'Applied' %}selected{% endif %}>
+                                    Applied
+                                </option>
+
+                                <option value="Interview"
+                                    {% if application['status'] == 'Interview' %}selected{% endif %}>
+                                    Interview
+                                </option>
+
+                                <option value="Offer"
+                                    {% if application['status'] == 'Offer' %}selected{% endif %}>
+                                    Offer
+                                </option>
+
+                                <option value="Rejected"
+                                    {% if application['status'] == 'Rejected' %}selected{% endif %}>
+                                    Rejected
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="job_url">
+                            Job URL <span>(optional)</span>
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i data-lucide="link"></i>
+
+                            <input
+                                type="url"
+                                id="job_url"
+                                name="job_url"
+                                value="{{ application['job_url'] or '' }}"
+                                placeholder="https://..."
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="notes">
+                            Notes <span>(optional)</span>
+                        </label>
+
+                        <div class="input-wrapper textarea-wrapper">
+
+                            <i data-lucide="notebook-pen"></i>
+
+                            <textarea
+                                id="notes"
+                                name="notes"
+                                rows="5"
+                                placeholder="Add any notes about this application..."
+                            >{{ application['notes'] or '' }}</textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <a href="/applications" class="cancel-button">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="save-button">
+                            <i data-lucide="save"></i>
+                            Save Changes
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        
+{% endblock %}
+

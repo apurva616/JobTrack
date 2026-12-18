@@ -1,0 +1,138 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #3b82d0;
+    --blue-dark: #2869b8;
+    --cyan: #0891b2;
+    --navy: #111827;
+    --text: #1f2937;
+    --muted: #667085;
+    --background: #f6f8fb;
+    --surface: #ffffff;
+    --border: #dde3ea;
+    --sidebar: #172554;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+
+.app {
+    min-height: 100vh;
+    display: flex;
+}
+
+
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    background: var(--navy);
+    color: #ffffff;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar .logo {
+    padding: 0 12px;
+    margin-bottom: 40px;
+}
+
+.sidebar .logo h2 {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.sidebar .logo span {
+    color: #98a2b3;
+    font-size: 12px;
+}
+
+
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 7px;
+    color: #aeb8c7;
+    font-size: 14px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(37, 99, 235, 0.22);
+    color: #ffffff;
+}
+
+.nav-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+
+
+.flash-messages {
+    margin-bottom: 20px;
+}
+
+.flash-message {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 13px;
+    border: 1px solid #f0caca;
+    border-radius: 7px;
+    background: #fff6f6;
+    color: #b42318;
+    font-size: 13px;
+}
+
+.flash-message svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.flash-message.success {
+    border-color: #b7dfd8;
+    background: #f0faf8;
+    color: #087f72;
+}
