@@ -5,6 +5,8 @@ import os
 import re
 import secrets
 import sqlite3
+import psycopg
+from psycopg.rows import dict_row
 import time
 from datetime import datetime, date, timedelta
 from functools import wraps
@@ -37,7 +39,10 @@ def load_env_file():
 
 load_env_file()
 
+
+DATABASE_URL = os.environ.get("DATABASE_URL")
 DATABASE = os.environ.get("DATABASE_PATH", os.path.join(BASE_DIR, "jobtrack.db"))
+IS_POSTGRES = bool(DATABASE_URL)
 
 app = Flask(__name__)
 
@@ -51,18 +56,45 @@ app.secret_key = os.environ["SECRET_KEY"]
 app.permanent_session_lifetime = timedelta(days=30)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-
 app.config["SESSION_COOKIE_SECURE"] = os.environ.get("COOKIE_SECURE") == "1"
 
 csrf = CSRFProtect(app)
 
-def get_db():
 
+class DatabaseConnection:
+    def __init__(self, connection, is_postgres=False):
+        self.connection = connection
+        self.is_postgres = is_postgres
+
+    def execute(self, query, params=()):
+        if self.is_postgres:
+            query = query.replace("?", "%s")
+        return self.connection.execute(query, params)
+
+    def commit(self):
+        self.connection.commit()
+
+    def close(self):
+        self.connection.close()
+
+
+def get_db():
     if "db" not in g:
-        g.db = sqlite3.connect(DATABASE)
-        g.db.row_factory = sqlite3.Row
-        g.db.execute("PRAGMA foreign_keys = ON")
+        if IS_POSTGRES:
+            connection = psycopg.connect(
+                DATABASE_URL,
+                row_factory=dict_row,
+                sslmode="require"
+            )
+        else:
+            connection = sqlite3.connect(DATABASE)
+            connection.row_factory = sqlite3.Row
+            connection.execute("PRAGMA foreign_keys = ON")
+
+        g.db = DatabaseConnection(connection, IS_POSTGRES)
+
     return g.db
+
 
 @app.teardown_appcontext
 def close_db(error=None):
@@ -70,23 +102,26 @@ def close_db(error=None):
     if db is not None:
         db.close()
 
-def init_db():
 
+def init_db():
     conn = get_db()
 
-    conn.execute("""
+    id_type = "BIGSERIAL PRIMARY KEY" if IS_POSTGRES else "INTEGER PRIMARY KEY AUTOINCREMENT"
+    foreign_id_type = "BIGINT" if IS_POSTGRES else "INTEGER"
+
+    conn.execute(f"""
         CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id {id_type},
             name TEXT NOT NULL,
             email TEXT NOT NULL UNIQUE,
             password TEXT NOT NULL
         )
     """)
 
-    conn.execute("""
+    conn.execute(f"""
         CREATE TABLE IF NOT EXISTS applications (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER NOT NULL,
+            id {id_type},
+            user_id {foreign_id_type} NOT NULL,
             company TEXT NOT NULL,
             position TEXT NOT NULL,
             location TEXT,
@@ -98,17 +133,21 @@ def init_db():
         )
     """)
 
-    columns = [row["name"] for row in conn.execute(
-        "PRAGMA table_info(applications)"
-    )]
-    if "follow_up_date" in columns:
-        conn.execute("ALTER TABLE applications DROP COLUMN follow_up_date")
+    if not IS_POSTGRES:
+        columns = [
+            row["name"]
+            for row in conn.execute("PRAGMA table_info(applications)")
+        ]
+        if "follow_up_date" in columns:
+            conn.execute(
+                "ALTER TABLE applications DROP COLUMN follow_up_date"
+            )
 
-    conn.execute("""
+    conn.execute(f"""
         CREATE TABLE IF NOT EXISTS interviews (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER NOT NULL,
-            application_id INTEGER NOT NULL,
+            id {id_type},
+            user_id {foreign_id_type} NOT NULL,
+            application_id {foreign_id_type} NOT NULL,
             interview_date TEXT NOT NULL,
             interview_time TEXT,
             interview_type TEXT,
@@ -118,10 +157,10 @@ def init_db():
         )
     """)
 
-    conn.execute("""
+    conn.execute(f"""
         CREATE TABLE IF NOT EXISTS deleted_applications (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER NOT NULL,
+            id {id_type},
+            user_id {foreign_id_type} NOT NULL,
             undo_token TEXT NOT NULL UNIQUE,
             application_data TEXT NOT NULL,
             interviews_data TEXT NOT NULL,
@@ -136,8 +175,10 @@ def init_db():
 
     conn.commit()
 
+
 with app.app_context():
     init_db()
+
 
 def login_required(view):
     @wraps(view)
@@ -285,7 +326,7 @@ def register():
             """, (name, email, generate_password_hash(password)))
             conn.commit()
 
-        except sqlite3.IntegrityError:
+        except (sqlite3.IntegrityError, psycopg.IntegrityError):
             flash("An account with this email already exists.", "error")
             return redirect(url_for("register"))
 
@@ -426,10 +467,10 @@ def applications():
     if search:
         query += """
             AND (
-                company LIKE ?
-                OR position LIKE ?
-                OR location LIKE ?
-                OR status LIKE ?
+                LOWER(company) LIKE LOWER(?)
+                OR LOWER(position) LIKE LOWER(?)
+                OR LOWER(location) LIKE LOWER(?)
+                OR LOWER(status) LIKE LOWER(?)
             )
         """
         search_value = f"%{search}%"
@@ -443,8 +484,8 @@ def applications():
     sort_options = {
         "date_desc": "date_applied DESC, id DESC",
         "date_asc": "date_applied ASC, id ASC",
-        "company_asc": "company COLLATE NOCASE ASC, id DESC",
-        "company_desc": "company COLLATE NOCASE DESC, id DESC",
+        "company_asc": "LOWER(company) ASC, id DESC",
+        "company_desc": "LOWER(company) DESC, id DESC",
     }
     query += " ORDER BY " + sort_options.get(sort, sort_options["date_desc"])
 
@@ -452,6 +493,7 @@ def applications():
 
     undo_token = session.get("undo_delete_token")
     pending_undo = None
+    undo_seconds = 0
     if undo_token:
         pending_undo = conn.execute(
             """
@@ -471,6 +513,8 @@ def applications():
                 conn.commit()
                 session.pop("undo_delete_token", None)
                 pending_undo = None
+            else:
+                undo_seconds = max(0, (expires_at - datetime.now()).total_seconds())
         else:
             session.pop("undo_delete_token", None)
 
@@ -488,7 +532,8 @@ def applications():
     status_filter=status_filter,
     sort=sort,
     current_date=date.today().isoformat(),
-    pending_undo=pending_undo
+    pending_undo=pending_undo,
+    undo_seconds=undo_seconds
     )
 
 @app.route("/applications/export")
@@ -727,6 +772,24 @@ def undo_delete_application():
                 interview["interview_type"], interview["notes"]
             )
         )
+
+    if IS_POSTGRES:
+        conn.execute("""
+            SELECT setval(
+                pg_get_serial_sequence('applications', 'id'),
+                COALESCE((SELECT MAX(id) FROM applications), 1),
+                true
+            )
+        """)
+
+        conn.execute("""
+            SELECT setval(
+                pg_get_serial_sequence('interviews', 'id'),
+                COALESCE((SELECT MAX(id) FROM interviews), 1),
+                true
+            )
+        """)
+
 
     conn.execute("DELETE FROM deleted_applications WHERE id = ?", (deleted["id"],))
     conn.commit()
@@ -977,7 +1040,7 @@ def settings():
             """, (name, email, session["user_id"]))
             conn.commit()
 
-        except sqlite3.IntegrityError:
+        except (sqlite3.IntegrityError, psycopg.IntegrityError):
             flash("An account with this email already exists.", "error")
             return redirect(url_for("settings"))
 

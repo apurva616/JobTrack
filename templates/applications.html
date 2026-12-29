@@ -23,15 +23,15 @@
 
 
             {% if pending_undo %}
-                <div class="undo-notice">
+                <div class="undo-notice" id="undoNotice" data-remaining="{{ undo_seconds }}">
                     <span>Application deleted. You can restore it for 60 seconds.</span>
                     <form action="{{ url_for('undo_delete_application') }}" method="POST">
                         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                         <button type="submit" class="undo-button">Undo</button>
                     </form>
                 </div>
-            {% endif %}
 
+            {% endif %}
             
             
             <section class="application-summary">
@@ -292,12 +292,12 @@
 </div>
 
 
+
 <script>
 
 let deleteForm = null;
 
 function openDeleteModal(button) {
-
     deleteForm = button.closest("form");
 
     document
@@ -306,7 +306,6 @@ function openDeleteModal(button) {
 }
 
 function closeDeleteModal() {
-
     deleteForm = null;
 
     document
@@ -315,11 +314,19 @@ function closeDeleteModal() {
 }
 
 function deleteApplication() {
-
     if (deleteForm) {
         deleteForm.submit();
     }
+}
 
+const undoNotice = document.getElementById("undoNotice");
+
+if (undoNotice) {
+    const undoSeconds = Number(undoNotice.dataset.remaining || 0);
+
+    setTimeout(function () {
+        undoNotice.remove();
+    }, undoSeconds * 1000);
 }
 
 lucide.createIcons();
