@@ -8,29 +8,6 @@ html[data-theme="dark"] {
     color-scheme: dark;
 }
 
-body {
-    position: relative;
-    background-image:
-        linear-gradient(rgba(37, 99, 235, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37, 99, 235, 0.025) 1px, transparent 1px),
-        radial-gradient(circle at 85% 10%, rgba(37, 99, 235, 0.08), transparent 28rem);
-    background-size: 32px 32px, 32px 32px, auto;
-    background-attachment: fixed;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    width: 420px;
-    height: 420px;
-    right: -180px;
-    bottom: -210px;
-    border: 1px solid rgba(37, 99, 235, 0.08);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: -1;
-}
-
 .sidebar {
     box-shadow: 12px 0 40px rgba(15, 23, 42, 0.06);
 }
@@ -377,12 +354,6 @@ html[data-theme="dark"], [data-theme="dark"] {
 body {
     font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     background-color: var(--background);
-    background-image:
-        linear-gradient(rgba(37,99,235,.018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37,99,235,.018) 1px, transparent 1px),
-        radial-gradient(circle at 78% 3%, rgba(37,99,235,.075), transparent 25rem);
-    background-size: 36px 36px, 36px 36px, auto;
-    background-attachment: fixed;
 }
 
 body::before {
@@ -702,15 +673,6 @@ tbody tr:hover {
     --tech-accent-2: #06b6d4;
     --tech-ink: #0f172a;
     --tech-line: rgba(59,130,246,.16);
-}
-
-body {
-    background-image:
-        linear-gradient(rgba(59,130,246,.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59,130,246,.035) 1px, transparent 1px),
-        radial-gradient(circle at 82% 0%, rgba(6,182,212,.08), transparent 26rem),
-        radial-gradient(circle at 35% 90%, rgba(59,130,246,.055), transparent 24rem);
-    background-size: 32px 32px, 32px 32px, auto, auto;
 }
 
 body::before {
