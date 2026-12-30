@@ -213,8 +213,9 @@ def get_application_form():
         "notes": request.form.get("notes", "").strip(),
     }
 
-    if not data["company"] or not data["position"]:
-        return data, "Company and position are required."
+    if not data["company"] or not data["position"] or not data["location"]:
+        return data, "Company, position and location are required."
+
 
     if not is_valid_date(data["date_applied"]):
         return data, "Please enter a valid application date."
@@ -267,10 +268,11 @@ def get_status_counts(conn):
     return {row["status"]: row["count"] for row in rows}
 
 def csv_safe(value):
-    """Stops Excel from running a cell that starts with = + - @ as a formula"""
-    value = value or ""
-    if value and value[0] in ("=", "+", "-", "@"):
+    value = "" if value is None else str(value)
+
+    if value.lstrip(" \t\r\n").startswith(("=", "+", "-", "@")):
         return "'" + value
+
     return value
 
 def validate_password(password, confirm_password):

@@ -35,8 +35,8 @@
                 </h1>
 
                 <p>
-                    Sign in to manage your applications, interviews
-                    and interviews from one place.
+                    Sign in to manage your applications and interviews 
+                    from one place.
                 </p>
             </div>
 
@@ -70,7 +70,7 @@
                 {% endwith %}
 
                 <form method="POST" action="/login">
-<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
                     <div class="form-group">
                         <label for="email">Email address</label>
@@ -91,8 +91,6 @@
                     <div class="form-group">
                         <div class="password-label">
                             <label for="password">Password</label>
-
-                            <a href="#">Forgot password?</a>
                         </div>
 
                         <div class="input-wrapper">
@@ -118,7 +116,7 @@
 
 
                     <label class="remember">
-                        <input type="checkbox">
+                        <input type="checkbox" name="remember_me" value="1">
                         <span>Remember me</span>
                     </label>
 
