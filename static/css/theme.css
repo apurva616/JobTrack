@@ -600,7 +600,7 @@ tbody tr:hover {
 }
 
 .feature {
-    border-color: var(--border) !important;
+    border-color: var(--border);
 }
 
 [data-theme="dark"] .site-header {
@@ -618,7 +618,7 @@ tbody tr:hover {
 }
 
 [data-theme="dark"] .welcome {
-    background: linear-gradient(135deg, var(--surface), #101a2a) !important;
+    background: linear-gradient(135deg, var(--surface), #101a2a);
 }
 
 [data-theme="dark"] th {
@@ -627,12 +627,12 @@ tbody tr:hover {
 
 [data-theme="dark"] .nav-button {
     background: #f3f6fb;
-    color: #111827 !important;
+    color: #111827;
 }
 
 [data-theme="dark"] .nav-button:hover {
     background: #60a5fa;
-    color: #fff !important;
+    color: #fff;
 }
 
 @media (max-width: 900px) {
@@ -649,7 +649,7 @@ tbody tr:hover {
         padding: 24px 16px;
     }
     .welcome {
-        padding: 22px !important;
+        padding: 22px;
     }
 }
 
