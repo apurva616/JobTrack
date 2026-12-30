@@ -356,19 +356,6 @@ body {
     background-color: var(--background);
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    width: 520px;
-    height: 520px;
-    left: -360px;
-    top: 42%;
-    border: 1px solid rgba(37,99,235,.045);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: -1;
-}
-
 .sidebar {
     width: 248px;
     padding: 30px 17px 20px;
@@ -673,15 +660,6 @@ tbody tr:hover {
     --tech-accent-2: #06b6d4;
     --tech-ink: #0f172a;
     --tech-line: rgba(59,130,246,.16);
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(115deg, transparent 0 48%, rgba(59,130,246,.025) 48.1%, transparent 48.3%);
-    z-index: -1;
 }
 
 .sidebar {
@@ -1394,16 +1372,6 @@ body {
     overflow-x:hidden;
 }
 
-body::after {
-    content:"";
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    z-index:9999;
-    opacity:.22;
-    background:radial-gradient(circle at 50% -10%,rgba(59,130,246,.08),transparent 38%);
-}
-
 
 
 .site-header {
@@ -1807,12 +1775,6 @@ body::after {
     box-shadow:0 14px 30px rgba(37,99,235,.24)!important;
 }
 
-
-
-[data-theme="dark"] body::after {
-    opacity:.38;
-    background:radial-gradient(circle at 55% -10%,rgba(34,211,238,.07),transparent 38%);
-}
 
 [data-theme="dark"] .site-header {
     background:rgba(11,18,32,.78)!important;
