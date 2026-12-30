@@ -424,10 +424,10 @@ body {
 }
 
 .welcome {
-    border: 1px solid var(--border) !important;
-    border-radius: 14px !important;
-    background: linear-gradient(135deg, var(--surface) 0%, rgba(248,250,252,.92) 100%) !important;
-    box-shadow: var(--shadow-sm) !important;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(248,250,252,.92) 100%);
+    box-shadow: var(--shadow-sm);
     position: relative;
     overflow: hidden;
 }
@@ -448,9 +448,9 @@ body {
 }
 
 .stat-card, .application-summary > div, .interview-summary > div {
-    border: 1px solid var(--border) !important;
-    border-radius: 12px !important;
-    background: var(--surface) !important;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
     box-shadow: var(--shadow-sm);
     transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
@@ -458,11 +458,11 @@ body {
 .stat-card:hover, .application-summary > div:hover, .interview-summary > div:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
-    border-color: #d3dceb !important;
+    border-color: #d3dceb;
 }
 
 .chart-card, .applications-section, .interviews-section, .settings-section {
-    border-radius: 13px !important;
+    border-radius: 13px;
     box-shadow: var(--shadow-sm);
 }
 
