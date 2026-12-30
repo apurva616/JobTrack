@@ -8,6 +8,17 @@ JobTrack helps users organise job applications, track their progress and manage 
 
 **GitHub Repository:** https://github.com/apurva616/JobTrack
 
+## Why I built this
+
+I built JobTrack because it was easy to lose track of which companies I had applied to, what stage each application was at, and when my next interview was. I wanted to keep all of it in one place.
+
+## What I Learned
+
+- Learned how to connect a Flask application to a PostgreSQL database and manage application data.
+- Faced challenges while deploying the application and configuring the database connection and solved them by debugging errors, checking deployment logs, and correcting the configuration.
+- Learned how to implement user authentication, password hashing, and session management.
+- Improved my problem-solving and debugging skills by testing features and fixing errors during development.
+
 ## Features
 
 - Create an account and log in with securely hashed passwords.
