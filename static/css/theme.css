@@ -517,24 +517,24 @@ tbody tr:hover {
 }
 
 .application-filters {
-    padding: 15px 20px !important;
-    background: var(--surface-soft) !important;
-    border-bottom: 1px solid var(--border) !important;
-    gap: 9px !important;
+    padding: 15px 20px;  
+    background: var(--surface-soft) ;
+    border-bottom: 1px solid var(--border);
+    gap: 9px;
 }
 
 .search-box input, .application-filters select {
-    height: 39px !important;
-    border-radius: 8px !important;
-    background: var(--surface) !important;
-    border: 1px solid var(--border) !important;
-    color: var(--text) !important;
+    height: 39px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
 }
 
 .search-box input:focus, .application-filters select:focus,
 .settings-section input:focus, .settings-section textarea:focus, .settings-section select:focus {
     outline: none;
-    border-color: #8fb1ee !important;
+    border-color: #8fb1ee;
     box-shadow: 0 0 0 3px rgba(37,99,235,.09);
 }
 
@@ -554,8 +554,8 @@ tbody tr:hover {
 }
 
 .edit-button, .delete-button, .export-button, .modal-cancel {
-    border-radius: 8px !important;
-    transition: all .18s ease !important;
+    border-radius: 8px;
+    transition: all .18s ease;
 }
 
 .export-button {
@@ -565,10 +565,10 @@ tbody tr:hover {
 
 
 .application-form-section, .settings-form {
-    border: 1px solid var(--border) !important;
-    border-radius: 13px !important;
+    border: 1px solid var(--border);
+    border-radius: 13px;
     box-shadow: var(--shadow-sm);
-    background: var(--surface) !important;
+    background: var(--surface);
 }
 
 .application-form-section input, .application-form-section textarea,
