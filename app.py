@@ -179,11 +179,18 @@ def init_db():
 with app.app_context():
     init_db()
 
+@app.after_request
+def no_cache(response):
+    if "user_id" in session and request.endpoint != "static":
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 def login_required(view):
     @wraps(view)
     def wrapped(*args, **kwargs):
         if "user_id" not in session:
+            if session.get("logged_out"):
+                return redirect(url_for("home"))
             return redirect(url_for("login"))
         return view(*args, **kwargs)
     return wrapped
@@ -1123,6 +1130,7 @@ def delete_account():
 def logout():
 
     session.clear()
+    session["logged_out"] = True
 
     return redirect(url_for("login"))
 
