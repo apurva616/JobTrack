@@ -574,13 +574,13 @@ tbody tr:hover {
 .application-form-section input, .application-form-section textarea,
 .application-form-section select, .settings-section input,
 .settings-section textarea, .settings-section select {
-    border-radius: 8px !important;
-    background: var(--surface) !important;
-    color: var(--text) !important;
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
 }
 
 .form-actions button, .form-actions a {
-    border-radius: 8px !important;
+    border-radius: 8px;
 }
 
 
