@@ -337,7 +337,10 @@
     color: #b42318;
 }
 
-
+.offer-status {
+    background: #fff4e5;
+    color: #b54708;
+}
 
 .features {
     padding: 90px 7%;
