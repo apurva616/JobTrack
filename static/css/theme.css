@@ -1627,7 +1627,7 @@ body {
 
 
 .auth-page {
-    background:var(--background)!important;
+    background:var(--background);
 }
 
 .login-container,.register-container {
