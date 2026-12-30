@@ -64,7 +64,7 @@ python app.py
 
 Open http://127.0.0.1:5000 in your browser.
 
-If PowerShell blocks activation, use Command Prompt:
+If PowerShell blocks activation, use Command Prompt instead:
 
 ```bash
 .venv\Scripts\activate.bat
@@ -72,16 +72,33 @@ If PowerShell blocks activation, use Command Prompt:
 
 ## Local Setup on macOS or Linux
 
+Clone the repository:
+
 ```bash
 git clone https://github.com/apurva616/JobTrack.git
 cd JobTrack
+```
+
+Create and activate a virtual environment:
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
 python -m pip install -r requirements.txt
+```
+
+Start the application:
+
+```bash
 python app.py
 ```
 
-Then open http://127.0.0.1:5000 in your browser.
+Open http://127.0.0.1:5000 in your browser.
 
 ## Project Structure
 
@@ -103,4 +120,3 @@ README.md              Project documentation
 - Application and interview records are scoped to the signed-in user.
 - Login attempt limits help protect against repeated failed logins.
 - Production deployment uses HTTPS, Gunicorn and secure cookie settings.
-
