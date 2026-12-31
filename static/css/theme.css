@@ -1251,20 +1251,20 @@ html:not([data-theme="dark"]) .preview-float-card small {
 }
 
 [data-theme="dark"] .hero-snapshot {
-    background: linear-gradient(145deg, #1a2b43 0%, #17263b 100%) !important;
-    border-color: rgba(75, 145, 214, 0.34) !important;
+    background: linear-gradient(145deg, #1a2b43 0%, #17263b 100%);
+    border-color: rgba(75, 145, 214, 0.34);
     box-shadow: 0 16px 35px rgba(0, 0, 0, 0.18);
 }
 
 [data-theme="dark"] .hero-snapshot .snapshot-label,
 [data-theme="dark"] .hero-snapshot .snapshot-title,
 [data-theme="dark"] .hero-snapshot .snapshot-row {
-    color: #c8d8ea !important;
+    color: #c8d8ea;
 }
 
 [data-theme="dark"] .hero-snapshot .snapshot-value,
 [data-theme="dark"] .hero-snapshot .snapshot-row strong {
-    color: #f7fbff !important;
+    color: #f7fbff;
 }
 
 .stat-card::after,
