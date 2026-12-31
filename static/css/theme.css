@@ -1722,7 +1722,7 @@ body {
 
 
 [data-theme="dark"] .site-header {
-    background:rgba(11,18,32,.78)!important;
+    background:rgba(11,18,32,.78);
 }
 
 .site-header .logo span {
@@ -1733,7 +1733,7 @@ body {
 }
 
 [data-theme="dark"] .dashboard-preview {
-    box-shadow:18px 22px 0 rgba(0,0,0,.25),0 30px 70px rgba(0,0,0,.35)!important;
+    box-shadow:18px 22px 0 rgba(0,0,0,.25),0 30px 70px rgba(0,0,0,.35);
 }
 
 .preview-float-card {
@@ -1741,7 +1741,7 @@ body {
 }
 
 [data-theme="dark"] .features {
-    background:var(--surface)!important;
+    background:var(--surface);
 }
 
 .features::before {
@@ -1763,8 +1763,8 @@ body {
 
 @media(max-width:900px) {
     .hero {
-        grid-template-columns:1fr!important;
-        gap:40px!important;
+        grid-template-columns:1fr;
+        gap:40px;
     }
     .dashboard-preview {
         max-width:700px;
@@ -1782,12 +1782,12 @@ body {
 
 @media(max-width:650px) {
     .hero {
-        padding-top:65px!important;
-        min-height:auto!important;
+        padding-top:65px;
+        min-height:auto;
     }
     .hero h1 {
-        font-size:48px!important;
-        letter-spacing:-3px!important;
+        font-size:48px;
+        letter-spacing:-3px;
     }
     .hero-microstats {
         gap:12px;
