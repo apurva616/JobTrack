@@ -1446,16 +1446,16 @@ body {
 }
 
 .dashboard-preview {
-    transform:perspective(1200px) rotateY(-2deg) rotateX(1deg)!important;
-    box-shadow:18px 22px 0 rgba(148,163,184,.13),0 30px 70px rgba(15,23,42,.12)!important;
-    border-radius:14px!important;
-    padding:24px!important;
+    transform:perspective(1200px) rotateY(-2deg) rotateX(1deg);
+    box-shadow:18px 22px 0 rgba(148,163,184,.13),0 30px 70px rgba(15,23,42,.12);
+    border-radius:14px;
+    padding:24px;
     transition:transform .35s ease,box-shadow .35s ease;
 }
 
 .dashboard-preview:hover {
-    transform:perspective(1200px) rotateY(0) rotateX(0) translateY(-5px)!important;
-    box-shadow:20px 28px 70px rgba(15,23,42,.16)!important;
+    transform:perspective(1200px) rotateY(0) rotateX(0) translateY(-5px);
+    box-shadow:20px 28px 70px rgba(15,23,42,.16);
 }
 
 .preview-windowbar {
