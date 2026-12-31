@@ -113,15 +113,17 @@ Open http://127.0.0.1:5000 in your browser.
 
 ## Project Structure
 
-```text
-app.py                 Flask routes and database setup
-requirements.txt       Python dependencies
-templates/             Jinja HTML templates
-static/css/            Stylesheets
-static/js/theme.js     Theme handling
-static/images/         Icons and decorative images
-README.md              Project documentation
-```
+JobTrack/
+├── app.py
+├── requirements.txt
+├── README.md
+├── templates/
+├── static/
+│   ├── css/
+│   ├── js/
+│   │   └── theme.js
+│   └── images/
+└── .gitignore
 
 ## Security
 
