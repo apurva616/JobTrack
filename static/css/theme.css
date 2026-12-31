@@ -922,7 +922,7 @@ a, button, input, textarea, select {
 }
 
 .hero {
-    background: transparent !important;
+    background: transparent;
 }
 
 .hero h1, .features-heading h2 {
