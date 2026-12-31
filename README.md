@@ -113,6 +113,7 @@ Open http://127.0.0.1:5000 in your browser.
 
 ## Project Structure
 
+```text
 JobTrack/
 ├── app.py
 ├── requirements.txt
@@ -124,6 +125,7 @@ JobTrack/
 │   │   └── theme.js
 │   └── images/
 └── .gitignore
+```
 
 ## Security
 
