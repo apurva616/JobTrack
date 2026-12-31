@@ -1526,8 +1526,8 @@ body {
 }
 
 .features {
-    position:relative!important;
-    background:var(--surface)!important;
+    position:relative;
+    background:var(--surface);
 }
 
 .features::before {
@@ -1560,18 +1560,16 @@ body {
 }
 
 .feature {
-    background:transparent!important;
+    background:transparent;
     transition:padding .25s ease,background .25s ease,transform .25s ease;
 }
 
 .feature:hover {
     padding-left:15px;
     padding-right:15px;
-    background:color-mix(in srgb,var(--blue) 4%,transparent)!important;
+    background:color-mix(in srgb,var(--blue) 4%,transparent);
     transform:translateX(2px);
 }
-
-
 
 .auth-page {
     background:var(--background);
@@ -1583,7 +1581,7 @@ body {
 
 .login-brand,.register-brand {
     isolation:isolate;
-    background:radial-gradient(circle at 75% 20%,rgba(59,130,246,.18),transparent 28%),radial-gradient(circle at 20% 85%,rgba(34,211,238,.10),transparent 26%),#0b1220!important;
+    background:radial-gradient(circle at 75% 20%,rgba(59,130,246,.18),transparent 28%),radial-gradient(circle at 20% 85%,rgba(34,211,238,.10),transparent 26%),#0b1220;
 }
 
 .login-brand::before,.register-brand::before {
