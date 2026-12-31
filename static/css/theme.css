@@ -1038,12 +1038,12 @@ a, button, input, textarea, select {
 
 [data-theme="dark"] .nav-button {
     background: #f3f6fb;
-    color: #0a0f1a;
+    color: #0a0f1a !important;
 }
 
 [data-theme="dark"] .nav-button:hover {
     background: #60a5fa;
-    color: #08111f;
+    color: #08111f !important;
 }
 
 [data-theme="dark"] .features-heading h2,
@@ -1337,15 +1337,15 @@ body {
 }
 
 .nav-button {
-    box-shadow:0 8px 20px rgba(37,99,235,.18)!important;
+    box-shadow:0 8px 20px rgba(37,99,235,.18);
 }
 
 .hero {
-    min-height:690px!important;
-    grid-template-columns:minmax(0,1.05fr) minmax(400px,.85fr)!important;
-    gap:6vw!important;
-    padding-top:105px!important;
-    padding-bottom:110px!important;
+    min-height:690px;
+    grid-template-columns:minmax(0,1.05fr) minmax(400px,.85fr);
+    gap:6vw;
+    padding-top:105px;
+    padding-bottom:110px;
 }
 
 .hero::before {
@@ -1402,8 +1402,8 @@ body {
 }
 
 .hero h1 {
-    font-size:clamp(50px,6.5vw,82px)!important;
-    letter-spacing:-4.5px!important;
+    font-size:clamp(50px,6.5vw,82px);
+    letter-spacing:-4.5px;
 }
 
 .hero h1 strong {
@@ -1414,8 +1414,8 @@ body {
 }
 
 .hero-description {
-    font-size:17px!important;
-    max-width:560px!important;
+    font-size:17px;
+    max-width:560px;
 }
 
 .hero-actions .primary-button {
