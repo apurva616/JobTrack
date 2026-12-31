@@ -935,16 +935,6 @@ a, button, input, textarea, select {
     color: var(--heading);
 }
 
-
-
-
-
-
-
-
-
-
-
 .hero {
     background: transparent !important;
 }
@@ -986,16 +976,16 @@ a, button, input, textarea, select {
 
 
 .auth-page {
-    background: var(--background) !important;
+    background: var(--background);
 }
 
 .login-form-section, .register-form-section {
-    background: var(--surface) !important;
+    background: var(--surface);
     color: var(--text);
 }
 
 .form-heading h2, .login-form .form-heading h2, .register-form .form-heading h2 {
-    color: var(--heading) !important;
+    color: var(--heading);
 }
 
 .form-heading p, .signup-text, .login-form-section .form-group label, .register-form-section .form-group label {
@@ -1003,23 +993,19 @@ a, button, input, textarea, select {
 }
 
 .input-wrapper input, .register-form .input-wrapper input, .login-form .input-wrapper input {
-    background: var(--surface-soft) !important;
-    color: var(--text) !important;
-    border-color: var(--border) !important;
+    background: var(--surface-soft);
+    color: var(--text);
+    border-color: var(--border);
 }
 
 .input-wrapper input::placeholder {
-    color: var(--muted) !important;
+    color: var(--muted);
 }
-
-
-
-
 
 .login-brand, .register-brand {
     background:
         radial-gradient(circle at 82% 18%, rgba(37,99,235,.28), transparent 26rem),
-        linear-gradient(145deg, #0b1220 0%, #101827 55%, #0c1728 100%) !important;
+        linear-gradient(145deg, #0b1220 0%, #101827 55%, #0c1728 100%);
 }
 
 .login-brand::after, .login-brand::before, .register-brand::after, .register-brand::before {
